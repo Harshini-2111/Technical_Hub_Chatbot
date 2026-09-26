@@ -1,25 +1,65 @@
-<!-- chat.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>TH-Bot</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chat with TH-Bot">
+  <title>TH-Bot | Chat</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="chatbot-container">
-    <div class="chat-main">
-      <div id="chat-history" class="chat-history"></div>
-      <div id="chat-input">
-        <textarea id="user-input" placeholder="Type Here ..." rows="1"></textarea>
-        
-        <button onclick="sendMessage()" id="send-btn">Send</button>
+<body class="chat-page">
+  <main class="chatbot-container">
+    <section class="chat-main" aria-label="TH-Bot conversation">
+      <header class="chat-header">
+        <div>
+          <p class="eyebrow">TECHNICAL HUB</p>
+          <h1>TH-Bot</h1>
+          <p class="status"><span class="status-dot" aria-hidden="true"></span>Ready to help</p>
+        </div>
+        <a class="logout-link" href="index.html">Back to login</a>
+      </header>
+
+      <div
+        id="chat-history"
+        class="chat-history"
+        role="log"
+        aria-live="polite"
+        aria-label="Chat messages"
+      >
+        <div class="message bot">
+          <span class="message-icon" aria-hidden="true">🤖</span>
+          <div>
+            <strong>TH-Bot</strong>
+            <p>Hello! How can I help you today?</p>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="bot-image">
-      <img src="assets/robot.png" alt="Chatbot" />
-    </div>
-  </div>
-  <script src="script.js"></script>
+
+      <form id="chat-form" class="chat-input" autocomplete="off">
+        <label class="sr-only" for="user-input">Message TH-Bot</label>
+        <textarea
+          id="user-input"
+          placeholder="Ask something..."
+          rows="1"
+          maxlength="1000"
+          aria-label="Message TH-Bot"
+        ></textarea>
+
+        <button type="button" id="voice-btn" class="icon-button" title="Use voice input" aria-label="Use voice input">
+          🎙️
+        </button>
+        <button type="submit" id="send-btn" class="send-button">Send</button>
+      </form>
+
+      <p class="input-hint">Press Enter to send • Shift + Enter for a new line</p>
+    </section>
+
+    <aside class="bot-image" aria-label="TH-Bot illustration">
+      <img src="assets/robot.jpg" alt="TH-Bot robot illustration">
+      <p>Ask. Explore. Learn.</p>
+    </aside>
+  </main>
+
+  <script src="script.js" defer></script>
 </body>
 </html>

@@ -1,31 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TH-Bot - Technical Hub chatbot">
   <title>TH-Bot | Login</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="login-page">
+  <main class="login-layout">
+    <section class="brand-panel" aria-label="TH-Bot introduction">
+      <img
+        src="assets/th-bot-logo.jpg"
+        class="tbot-logo"
+        alt="TH-Bot logo"
+      >
+      <p class="brand-tagline">Your Technical Hub assistant.</p>
+    </section>
 
-  <!-- Full-page layout split between left logo and right login form -->
-  <div class="header">
-    <div class="left-section">
-      <img src="assets/TH-Bot Logo Design.png" class="tbot-logo" alt="T-Bot Logo" />
-    </div>
-    <div class="right-section">
-      <img src="assets/logo-dark.png" class="techhub-logo" alt="Technical Hub Logo" />
-      <div class="login-form-container" id="login-form">
-        <h2>Login to TH-Bot</h2>
-        <input type="text" id="username" placeholder="Email or Username" />
-        <input type="password" id="password" placeholder="Password" />
-        <a href="#" class="forgot">Forgot Password?</a>
-        <button onclick="login()">Login</button>
-    
+    <section class="login-panel" aria-labelledby="login-title">
+      <img
+        src="assets/technical-hub-logo.jpg"
+        class="techhub-logo"
+        alt="Technical Hub logo"
+      >
+
+      <div class="login-card">
+        <h1 id="login-title">Welcome to TH-Bot</h1>
+        <p class="login-subtitle">Sign in to start a conversation.</p>
+
+        <form id="login-form" novalidate>
+          <label for="username">Email or username</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            placeholder="Enter your email or username"
+            required
+          >
+
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            required
+          >
+
+          <p id="login-error" class="form-error" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="primary-button">Continue to TH-Bot</button>
+        </form>
+
+        <p class="demo-note">
+          Demo UI: authentication is currently client-side only.
+        </p>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
